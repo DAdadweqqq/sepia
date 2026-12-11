@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sepia — портфолио фото и видео</title>
+<meta name="claude:search" content="Кинематографичное портфолио фотографа и видеографа Sepia из Иркутска: видео на весь экран в шапке, параллакс, горизонтальная лента избранных кадров, галерея с фильтрами и просмотром крупно, видеоработы, цены и контакты. Похоже на сайт-визитку фотографа в стиле кино.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&family=Marck+Script&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0a;--bg2:#140b0c;--ink:#f5f2f0;--mute:#9b9393;--acc:#b3121f;--acc2:#e0303d;--line:#2a1e1f}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f5f4;--bg2:#efe6e6;--ink:#0d0b0b;--mute:#5b5252;--acc:#9b0f1a;--acc2:#b3121f;--line:#dccaca}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Manrope',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Forum',Georgia,serif;font-weight:400;line-height:1;margin:0}
+em{font-family:'Marck Script','Cormorant Garamond',cursive;font-style:normal;color:var(--acc2);font-size:1.08em}
+.kick{display:block;font-family:'Marck Script',cursive;color:var(--acc2);font-size:clamp(24px,2.6vw,34px);line-height:1;margin-bottom:6px;transform:rotate(-3deg);transform-origin:left}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;border:1px solid currentColor;text-decoration:none;font-weight:500;transition:background .3s,color .3s}
+.btn:hover,.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{0%{transform:translate(0,0)}25%{transform:translate(-5%,3%)}50%{transform:translate(4%,-4%)}75%{transform:translate(-3%,-2%)}100%{transform:translate(2%,5%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:18px max(20px,calc((100vw - 1240px)/2 + 20px));mix-blend-mode:difference;color:#fff}
+nav b{font-family:'Forum',serif;font-weight:400;font-size:24px;letter-spacing:4px}
+nav div{display:flex;gap:22px;font-size:14px}
+nav a{text-decoration:none;padding:10px 0}
+@media(max-width:600px){nav div a:not(:last-child){display:none}}
+</style>
+<nav aria-label="Разделы">
+  <b>SEPIA</b>
+  <div><a href="#featured">Избранное</a><a href="#works">Галерея</a><a href="#video">Видео</a><a href="#price">Цены</a><a href="#contact">Связаться</a></div>
+</nav>
+
+<style>
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center;color:#f5f2f0;background:#0a0a0a}
+.hero video{filter:grayscale(1) contrast(1.15) brightness(.85)}
+.hero video{position:absolute;inset:-6% 0 0;width:100%;height:112%;object-fit:cover;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,.55),rgba(60,4,10,.35) 45%,rgba(10,10,10,.9) 92%),radial-gradient(ellipse at center,transparent 30%,rgba(10,10,10,.8))}
+.hero .in{position:relative;z-index:2;padding:0 20px;will-change:transform,opacity}
+.hero h1{font-size:clamp(96px,22vw,320px);letter-spacing:.04em;line-height:.85}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60%);animation:up 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.hero p{font-size:clamp(18px,2.2vw,24px);margin:18px auto 30px;max-width:30em;opacity:0;animation:up 1.2s .9s forwards}
+.hero p em{font-size:1.35em;color:#ff4a55}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;opacity:0;animation:up 1.2s 1.1s forwards}
+.hero .btn{color:#f5f2f0}
+.hero .btn.main{background:#b3121f;color:#fff;border-color:#b3121f}
+.hero .btn.main:hover{background:#e0303d;border-color:#e0303d}
+.scroll{position:absolute;bottom:28px;left:50%;z-index:2;width:1px;height:56px;background:rgba(245,242,240,.25);overflow:hidden}
+.scroll::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#e0303d;animation:dr 1.8s infinite}
+@keyframes dr{to{top:100%}}
+</style>
+<header class="hero">
+  <video id="hv" src="video/hero.mp4" poster="video/hero.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="in" id="hin">
+    <span class="kick" style="text-align:center;transform:rotate(-4deg);transform-origin:center;font-size:clamp(28px,4vw,52px);color:#ff4a55;opacity:0;animation:up 1.2s .5s forwards">фото и видео</span>
+    <h1 aria-label="Sepia"><span>S</span><span style="animation-delay:.08s">E</span><span style="animation-delay:.16s">P</span><span style="animation-delay:.24s">I</span><span style="animation-delay:.32s">A</span></h1>
+    <p>Иркутск и Сибирь. <em>Свет, город и живые эмоции</em> — кадры, которые хочется пересматривать.</p>
+    <div class="ctas">
+      <a class="btn main" href="https://t.me/NELANGER">Записаться на съёмку</a>
+      <a class="btn" href="#featured">Смотреть работы</a>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<style>
+.manifest{padding:clamp(100px,16vw,200px) 0}
+.manifest h2 .w.r.on{color:var(--acc2);font-family:'Marck Script',cursive;font-size:1.1em}
+.manifest h2{font-size:clamp(36px,5.6vw,76px);line-height:1.12;max-width:15em}
+.manifest h2 .w{opacity:.14;transition:opacity .4s}
+.manifest h2 .w.on{opacity:1}
+</style>
+<section class="manifest wrap">
+  <h2 id="mf">Я снимаю не позы, а состояния: тёплый вечерний свет, город после дождя, тишину Байкала и людей, которые на секунду забыли о камере.</h2>
+</section>
+
+<style>
+#featured{position:relative}
+.hz{height:400vh;position:relative}
+.hz .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hz .ttl{padding:0 max(20px,calc((100vw - 1240px)/2 + 20px));display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
+.hz h2{font-size:clamp(44px,6vw,88px)}
+.hz .cnt{font-family:'Forum',serif;font-size:22px;color:var(--acc2)}
+.track{display:flex;gap:28px;padding:0 max(20px,calc((100vw - 1240px)/2 + 20px));will-change:transform}
+.track figure{margin:0;flex:none;height:min(62svh,560px);position:relative;overflow:hidden}
+.track img{height:100%;width:auto;display:block;transform:scale(1.15);will-change:transform}
+.track figcaption{position:absolute;left:14px;bottom:12px;font-size:13px;color:#f5f2f0;text-shadow:0 1px 8px #000}
+@media(max-width:700px){.hz{height:auto}.hz .stick{position:static;height:auto;padding:80px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.track figure{height:440px;scroll-snap-align:start}.track img{transform:none!important}}
+</style>
+<section id="featured" class="hz" aria-label="Избранные кадры">
+  <div class="stick">
+    <div class="ttl"><div><span class="kick">лучшие кадры</span><h2>Избранное</h2></div><span class="cnt" id="cnt">01 / 10</span></div>
+    <div class="track" id="track"></div>
+  </div>
+</section>
+
+<style>
+.para{padding:120px 0;overflow:hidden}
+.para .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1240px;margin:0 auto;padding:0 20px}
+.para .col{display:flex;flex-direction:column;gap:18px;will-change:transform}
+.para .col img{width:100%;display:block}
+.para h2{font-size:clamp(40px,6vw,84px);text-align:center;margin-bottom:64px}
+@media(max-width:700px){.para .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.para .col:nth-child(3){display:none}}
+</style>
+<section class="para" aria-label="Атмосфера">
+  <h2 class="rv">Свет. <em>Тень.</em> Красный.</h2>
+  <div class="cols" id="cols"></div>
+</section>
+
+<style>
+#works{padding:120px 0 60px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;margin-bottom:32px}
+.head h2{font-size:clamp(44px,6vw,88px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;border-radius:22px;transition:.3s}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tabs button:focus-visible,.grid button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.grid{columns:3 280px;column-gap:16px}
+.grid button{display:block;width:100%;margin:0 0 16px;padding:0;border:0;background:var(--bg2);cursor:zoom-in;break-inside:avoid;overflow:hidden;position:relative}
+.grid img{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.85)}
+.grid button:hover img{transform:scale(1.06);filter:saturate(1.1)}
+.grid button span{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;text-align:left;font-size:13px;color:#f5f2f0;background:linear-gradient(transparent,rgba(60,4,10,.85));opacity:0;transition:opacity .4s}
+.grid button:hover span,.grid button:focus-visible span{opacity:1}
+</style>
+<section id="works" class="wrap">
+  <div class="head rv"><div><span class="kick">все работы</span><h2>Галерея</h2></div><div class="tabs" id="tabs"></div></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<style>
+#video{padding:120px 0;background:linear-gradient(180deg,var(--bg),var(--bg2) 30%,var(--bg2) 70%,var(--bg))}
+#video h2{font-size:clamp(44px,6vw,88px);margin-bottom:16px}
+#video .lead{color:var(--mute);max-width:36em;margin:0 0 48px;font-size:18px}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:20px;align-items:start}
+.vg .side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:560px){.vg .side{grid-template-columns:1fr}}
+.vg figure{margin:0}
+.vg video{width:100%;display:block;background:#000}
+.vg .tall video{aspect-ratio:9/16;object-fit:cover}
+.vg .wide video{aspect-ratio:16/9}
+.vg figcaption{padding:12px 0 0;font-size:15px}
+.vg figcaption small{display:block;color:var(--mute)}
+@media(max-width:760px){.vg{grid-template-columns:1fr}.vg .tall{max-width:360px}}
+</style>
+<section id="video">
+  <div class="wrap">
+    <span class="kick rv">в движении</span><h2 class="rv">Видео</h2>
+    <p class="lead rv">Минутные фильмы о городах и местах, Reels для брендов и соцсетей. Съёмка, монтаж, цветокоррекция и звук — от идеи до готового ролика.</p>
+    <div class="vg">
+      <figure class="tall rv"><video src="video/composition.mp4" poster="video/composition.jpg" controls playsinline preload="metadata"></video><figcaption>The Art of Composition<small>Reels · 30 секунд</small></figcaption></figure>
+      <div class="side">
+        <figure class="wide rv"><video src="video/ulan-ude.mp4" poster="video/ulan-ude.jpg" controls playsinline preload="none"></video><figcaption>Город Улан-Удэ<small>Короткий фильм · 1 минута</small></figcaption></figure>
+        <figure class="wide rv"><video src="video/steppe.mp4" poster="video/steppe.jpg" controls playsinline preload="none"></video><figcaption>Степи возле Улан-Удэ<small>Короткий фильм · 1 минута</small></figcaption></figure>
+        <figure class="wide rv"><video src="video/datsan.mp4" poster="video/datsan.jpg" controls playsinline preload="none"></video><figcaption>Иволгинский дацан<small>Короткий фильм · 1 минута</small></figcaption></figure>
+        <figure class="wide rv"><video src="video/forest.mp4" poster="video/forest.jpg" controls playsinline preload="none"></video><figcaption>Зимний лес<small>Из канала · 40 секунд</small></figcaption></figure>
+        <figure class="wide rv"><video src="video/museum.mp4" poster="video/museum.jpg" controls playsinline preload="none"></video><figcaption>Этнографический музей<small>Короткий фильм · 1 минута</small></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#price{padding:140px 0}
+#price h2{font-size:clamp(44px,6vw,88px);margin-bottom:48px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{border:1px solid var(--line);padding:28px 24px;display:flex;flex-direction:column;gap:10px;transition:border-color .4s,transform .4s,background .4s}
+.card:hover{border-color:var(--acc);transform:translateY(-6px);background:var(--bg2);box-shadow:0 20px 50px -20px rgba(179,18,31,.45)}
+.card h3{font-size:30px}
+.card p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.card b{font-family:'Forum',serif;font-weight:400;font-size:34px;color:var(--acc2)}
+.card small{font-size:13px;color:var(--mute);text-transform:none}
+</style>
+<section id="price" class="wrap">
+  <span class="kick rv">честно и прозрачно</span><h2 class="rv">Цены</h2>
+  <div class="cards" id="cards"></div>
+</section>
+
+<style>
+#contact{padding:120px 0 80px;overflow:hidden;background:#0a0a0a;color:#f5f2f0;border-top:3px solid var(--acc)}
+#contact .cta p{color:#9b9393}
+#contact .btn{color:#f5f2f0}
+#contact .btn.main{background:#b3121f;border-color:#b3121f;color:#fff}
+.mq{display:flex;white-space:nowrap;font-family:'Forum',serif;font-size:clamp(64px,11vw,160px);line-height:1;will-change:transform}
+.mq span{padding-right:.6em;flex:none}
+.mq em{font-size:1.05em}
+.cta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-top:56px}
+.cta p{margin:0;color:var(--mute);font-size:17px}
+.cta .ctas{display:flex;flex-wrap:wrap;gap:12px}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px}
+</style>
+<section id="contact">
+  <div class="mq" id="mq" aria-hidden="true"><span>Давайте снимем <em>вашу историю</em> ·</span><span>Давайте снимем <em>вашу историю</em> ·</span><span>Давайте снимем <em>вашу историю</em> ·</span></div>
+  <div class="wrap cta">
+    <p>Даниил Черных · фото и видео в Иркутске<br>Telegram: @NELANGER · канал: t.me/saalfeetkaaa5</p>
+    <div class="ctas">
+      <a class="btn main" href="https://t.me/NELANGER">Написать в Telegram</a>
+      <a class="btn" href="https://t.me/saalfeetkaaa5">Канал Sepia</a>
+    </div>
+  </div>
+</section>
+<footer class="wrap">© 2026 Sepia</footer>
+
+<style>
+#lb{position:fixed;inset:0;z-index:100;background:rgba(6,4,4,.97);display:none;align-items:center;justify-content:center}
+#lb.on{display:flex;animation:fi .3s}
+@keyframes fi{from{opacity:0}}
+#lb img{max-width:min(92vw,800px);max-height:min(86vh,800px);object-fit:contain}
+#lb p{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#9b9393;font-size:14px;margin:0}
+#lb button{position:absolute;font:inherit;font-size:30px;color:#f5f2f0;background:none;border:0;width:56px;height:56px;cursor:pointer}
+#lb .x{top:12px;right:12px}#lb .p{left:8px;top:50%;translate:0 -50%}#lb .n{right:8px;top:50%;translate:0 -50%}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <img id="lbi" alt=""><p id="lbc"></p>
+  <button class="x" aria-label="Закрыть">✕</button>
+  <button class="p" aria-label="Предыдущее">‹</button>
+  <button class="n" aria-label="Следующее">›</button>
+</div>
+
+<script>
+{
+const P=[
+['o582_0','Концепт','Красная повязка'],['o284_0','Концепт','Красные слёзы'],['009','Портреты','Чёрно-белый портрет крупным планом'],
+['o535_3','Концепт','Свет фонаря'],['o507_1','Сцена и события','Вокалистка, ч/б'],['o358_4','Портреты','Мужской портрет'],
+['o167_0','Концепт','Часы на красном шёлке'],['o464_0','Природа','Северное сияние'],
+['o590_2','Концепт','Глаз в кольце'],['029','Сцена и события','Модель в бордовом костюме на показе'],['o412_5','Природа','Иней в темноте'],
+['o507_4','Сцена и события','Концерт, ч/б'],['o182_0','Концепт','Роза под дождём'],['o571_0','Портреты','Портрет в зимнем лесу, ч/б'],
+['o453_0','Город','Дом Шастина зимой'],['o278_1','Концепт','Слёзы, крупный план'],['007','Портреты','Чёрно-белый портрет, взгляд вниз'],
+['o317_2','Сцена и события','Танец в синем'],['o430_2','Природа','Брызги Байкала'],['028','Сцена и события','Модель в красном пиджаке'],
+['o605_3','Концепт','Дыхание, ч/б'],['o379_7','Портреты','Портрет в костюме'],['o266_0','Город','Ночной мост'],
+['o545_6','Портреты','Портрет в народном образе, ч/б'],['o365_1','Сцена и события','Показ: белое платье'],['o349_3','Город','Силуэт купола'],
+['o190_0','Концепт','Карманные часы'],['o447_0','Природа','Лёд на камнях'],['o392_2','Портреты','Портрет в красном свете'],
+['o342_0','Сцена и события','Прыжок на сцене'],['o441_3','Город','Деревянный Иркутск'],['o571_5','Портреты','Портрет в снегу'],
+['o507_2','Сцена и события','Вокалистка в цвете'],['o553_7','Концепт','Масленица, сюжет'],['o535_0','Концепт','Фонарь в темноте'],
+['010','Портреты','Чёрно-белый портрет в тени'],['112','Город','Силуэт на закате'],['061','Природа','Деревянная башня на фоне облаков'],
+['182','Город','Ночная улица после дождя'],['088','Город','Двое прохожих, ч/б'],['074','Город','Уличный портрет с дымом'],
+['196','Город','Красный фонарь'],['015','Сцена и события','Показ: платье с объёмной юбкой'],['209','Портреты','Тени на лестнице'],
+['147','Природа','Туман над рекой и каменные пирамидки'],['200','Природа','Деревянный храм зимой'],['062','Природа','Чайка, ч/б'],
+['034','Портреты','Девушка у окна'],['125','Город','Силуэт у воды'],['043','Природа','Деревянные идолы'],['190','Город','Зимняя улица']
+];
+const cap=id=>(P.find(p=>p[0]===id)||[,'',''])[2];
+const src=id=>'img/sepia_'+id+'.jpg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// manifest words
+const mf=document.getElementById('mf');
+const RED=['состояния:','Байкала'];mf.innerHTML=mf.textContent.split(' ').map(w=>'<span class="w'+(RED.includes(w)?' r':'')+'">'+w+'</span>').join(' ');
+const words=[...mf.querySelectorAll('.w')];
+
+// featured track
+const F=['o582_0','o284_0','o535_3','009','o507_1','o167_0','o464_0','o507_2','o590_2','o358_4'];
+const tr=document.getElementById('track');
+tr.innerHTML=F.map((id,i)=>`<figure><img src="${src(id)}" alt="${cap(id)}"><figcaption>${String(i+1).padStart(2,'0')} — ${cap(id)}</figcaption></figure>`).join('');
+const cnt=document.getElementById('cnt');
+
+// parallax columns
+const C3=[['o278_1','028','o412_5','o545_6'],['o605_3','o182_0','o571_0','182'],['o392_2','o453_0','o507_4','o190_0']];
+document.getElementById('cols').innerHTML=C3.map(c=>'<div class="col">'+c.map(id=>`<img src="${src(id)}" alt="${cap(id)}" loading="lazy">`).join('')+'</div>').join('');
+const cols=[...document.querySelectorAll('.para .col')];
+
+// gallery
+const CAT=['Все','Концепт','Портреты','Сцена и события','Город','Природа'];
+let cur='Все',list=P,ix=0;
+const g=document.getElementById('grid'),t=document.getElementById('tabs'),lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc');
+function draw(){list=cur==='Все'?P:P.filter(p=>p[1]===cur);
+g.innerHTML=list.map((p,i)=>`<button data-i="${i}" aria-label="Открыть: ${p[2]}"><img src="${src(p[0])}" alt="${p[2]}" loading="lazy"><span>${p[2]}</span></button>`).join('');
+t.innerHTML=CAT.map(c=>`<button aria-pressed="${c===cur}">${c}</button>`).join('');}
+t.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.textContent;draw()});
+function show(i){ix=(i+list.length)%list.length;li.src=src(list[ix][0]);li.alt=list[ix][2];lc.textContent=list[ix][2];lb.classList.add('on')}
+g.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+lb.addEventListener('click',e=>{if(e.target.closest('.p'))show(ix-1);else if(e.target.closest('.n'))show(ix+1);else if(e.target.closest('.x')||e.target===lb)lb.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(ix-1);if(e.key==='ArrowRight')show(ix+1)});
+draw();
+
+// prices
+const R=[['Портрет','1 час · 15 фото в ретуши · все удачные кадры в цвете','2 500 ₽'],['Love story','2 часа · 30 фото в ретуши','5 000 ₽'],['Мероприятия','от 3 часов · репортаж, все удачные кадры','от 7 500 ₽'],['Контент для брендов','2 часа · 30 фото для соцсетей и Карт','5 000 ₽'],['Reels','1 час съёмки · ролик до 60 секунд','4 000 ₽'],['Love story видео','2 часа · клип 1–2 минуты','8 000 ₽'],['Видео с мероприятия','от 3 часов · клип 2–3 минуты + 2 reels','от 12 000 ₽'],['Фото + видео','2 часа · 30 фото + reels до 60 секунд','8 500 ₽']];
+document.getElementById('cards').innerHTML=R.map(r=>`<div class="card rv"><h3>${r[0]}</h3><p>${r[1]}</p><b>${r[2]}</b></div>`).join('');
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// scroll effects
+const hv=document.getElementById('hv'),hin=document.getElementById('hin'),hz=document.querySelector('.hz'),mq=document.getElementById('mq'),para=document.querySelector('.para');
+const imgs=[...tr.querySelectorAll('img')];
+let tick=false;
+function frame(){tick=false;const y=scrollY,vh=innerHeight;
+ if(y<vh*1.2){hv.style.transform=`translateY(${y*.35}px) scale(${1+y/vh*.08})`;hin.style.transform=`translateY(${y*.55}px)`;hin.style.opacity=Math.max(0,1-y/(vh*.7))}
+ const mr=mf.getBoundingClientRect(),prog=(vh*.85-mr.top)/(mr.height+vh*.4);const on=Math.floor(prog*words.length);words.forEach((w,i)=>w.classList.toggle('on',i<on));
+ if(innerWidth>700){const r=hz.getBoundingClientRect(),tot=hz.offsetHeight-vh,p=Math.min(1,Math.max(0,-r.top/tot)),max=tr.scrollWidth-innerWidth;tr.style.transform=`translateX(${-p*max}px)`;
+  imgs.forEach(im=>{const b=im.parentNode.getBoundingClientRect(),c=(b.left+b.width/2-innerWidth/2)/innerWidth;im.style.transform=`scale(1.15) translateX(${c*-6}%)`});
+  cnt.textContent=String(Math.min(F.length,Math.floor(p*F.length)+1)).padStart(2,'0')+' / '+F.length}
+ const pr=para.getBoundingClientRect();if(pr.top<vh&&pr.bottom>0){const k=(vh-pr.top)/(vh+pr.height);[-120,80,-200].forEach((s,i)=>{if(cols[i])cols[i].style.transform=`translateY(${(k-.5)*s}px)`})}
+ const cr=mq.getBoundingClientRect();if(cr.top<vh)mq.style.transform=`translateX(${-((vh-cr.top)*.4)%(mq.firstElementChild.offsetWidth)}px)`;
+}
+if(!reduce){addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame()}
+else{words.forEach(w=>w.classList.add('on'));hv.removeAttribute('autoplay');hv.pause()}
+}
+</script>
+</body>
+</html>
